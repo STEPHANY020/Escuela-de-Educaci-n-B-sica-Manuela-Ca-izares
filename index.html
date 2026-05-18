@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma Estudiantil - Manuela Cañizares</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Escuela de Educación Básica Manuela Cañizares</h2>
+  <p>Hola, Marilyn Moreira</p>
+
+  <button onclick="showScreen('inicio')">Inicio</button>
+  <button onclick="showScreen('registro')">Registro de Reportes</button>
+</div>
+
+<div class="main">
+
+  <!-- PANTALLA INICIO -->
+  <section id="inicio" class="screen active">
+    <h1>Panel Principal</h1>
+    <p>Selecciona un estudiante:</p>
+    <div id="studentButtons" class="student-grid"></div>
+  </section>
+
+  <!-- PANTALLA PERFIL -->
+  <section id="perfil" class="screen">
+    <button class="back-btn" onclick="showScreen('inicio')">⬅ Volver</button>
+    <h2 id="studentName"></h2>
+
+    <label>Fecha del reporte:</label>
+    <input type="date" id="reportDate">
+
+    <label>Correo del padre o representante:</label>
+    <input type="email" id="parentEmail" placeholder="correo@gmail.com">
+
+    <label>Razón del reporte:</label>
+    <input type="text" id="reportReason" placeholder="Ej: Conducta, tareas, asistencia">
+
+    <label>Observación:</label>
+    <textarea id="reportObservation" placeholder="Escribe observaciones detalladas"></textarea>
+
+    <button onclick="saveStudentReport()">Guardar Registro</button>
+    <button onclick="generateStudentPDF()">Crear y Descargar PDF</button>
+  </section>
+
+  <!-- PANTALLA REGISTRO -->
+  <section id="registro" class="screen">
+    <h1>Registro General de Reportes</h1>
+    <div id="recordsList"></div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
